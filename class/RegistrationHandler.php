@@ -220,6 +220,7 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
                 } else {
                     $regIp = $_SERVER['REMOTE_ADDR'];
                     $crRegistration->add(new \Criteria('ip', $regIp));
+                    $crRegistration->add(new \Criteria('submitter', 0));
                 }
             }
             $crRegistration->setSort($sortBy);

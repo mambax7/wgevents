@@ -311,7 +311,10 @@ class Registration extends \XoopsObject
         // Form Text Date Select regDatecreated
         $regDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
         // Form Select User resSubmitter
-        $regSubmitter = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
+        $regSubmitter = \is_object($GLOBALS['xoopsUser']) ? (int)$GLOBALS['xoopsUser']->uid() : 0;
+        if (!$this->isNew()) {
+            $regSubmitter = (int)$this->getVar('submitter');
+        }
         if ($permRegistrationsApprove && !$test) {
             $regStatusSelect = new \XoopsFormSelect(\_MD_WGEVENTS_STATUS, 'status', $regStatus);
             $regStatusSelect->addOption(Constants::STATUS_NONE, \_MD_WGEVENTS_STATUS_NONE);
@@ -331,10 +334,9 @@ class Registration extends \XoopsObject
             $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_REGISTRATION_VERIFKEY, 'verifkey', 20, 150, $resVerifkey));
             // Form Text Date Select queDatecreated
             $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $regDatecreated));
-            $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $regSubmitter));
+            $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', 0 === $regSubmitter, $regSubmitter));
         } else {
             $form->addElement(new \XoopsFormHidden('ip', $regIp));
-            $form->addElement(new \XoopsFormHidden('verifkey', $resVerifkey));
             $form->addElement(new \XoopsFormHidden('datecreated_int', \time()));
             $form->addElement(new \XoopsFormHidden('submitter', $regSubmitter));
             if (!$this->isNew() && !$test) {

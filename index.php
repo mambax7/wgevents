@@ -151,7 +151,7 @@ if ('none' !== $indexDisplayEvents) {
             $events[$i] = $eventsAll[$i]->getValuesEvents();
             $events[$i]['locked'] = (Constants::STATUS_LOCKED === (int)$events[$i]['status']);
             $events[$i]['canceled'] = (Constants::STATUS_CANCELED === (int)$events[$i]['status']);
-            $permEdit = $permissionsHandler->getPermEventsEdit($events[$i]['submitter'], $events[$i]['status']) || $uidCurrent == $events[$i]['submitter'];
+            $permEdit = $permissionsHandler->getPermEventsEdit($events[$i]['submitter'], $events[$i]['status']) || ($uidCurrent > 0 && $uidCurrent == $events[$i]['submitter']);
             $events[$i]['permEdit'] = $permEdit;
 
             $crRegistration = new \CriteriaCompo();

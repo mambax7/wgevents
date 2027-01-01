@@ -221,6 +221,7 @@ class Question extends \XoopsObject
             $form->addElement(new \XoopsFormHidden('submitter', $queSubmitter));
         }
         // To Save
+        $form->addElement(new \XoopsFormHidden('id', (int)$this->getVar('id')));
         $form->addElement(new \XoopsFormHidden('op', 'save'));
         $form->addElement(new \XoopsFormHidden('start', $this->start));
         $form->addElement(new \XoopsFormHidden('limit', $this->limit));

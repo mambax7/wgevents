@@ -176,7 +176,7 @@ switch ($op) {
             foreach (\array_keys($eventsAll) as $i) {
                 $events[$i] = $eventsAll[$i]->getValuesEvents();
 
-                $permEdit = $permissionsHandler->getPermEventsEdit($eventsAll[$i]->getVar('submitter'), $eventsAll[$i]->getVar('status')) || $uidCurrent == $eventsAll[$i]->getVar('submitter');
+                $permEdit = $permissionsHandler->getPermEventsEdit($eventsAll[$i]->getVar('submitter'), $eventsAll[$i]->getVar('status')) || ($uidCurrent > 0 && $uidCurrent == $eventsAll[$i]->getVar('submitter'));
                 $events[$i]['permEdit'] = $permEdit;
                 $crQuestion = new \CriteriaCompo();
                 $crQuestion->add(new \Criteria('evid', $i));
@@ -283,6 +283,14 @@ switch ($op) {
             }
         } else {
             $eventObj = $eventHandler->create();
+        }
+        // questions can be copied only from an event which the user may copy
+        $idEvSource = Request::getInt('id_source');
+        if ($idEvSource > 0 && Request::getBool('clone_question')) {
+            $eventObjSource = $eventHandler->get($idEvSource);
+            if (!\is_object($eventObjSource) || !$permissionsHandler->getPermEventsClone($eventObjSource->getVar('submitter'))) {
+                \redirect_header('event.php?op=list', 3, \_NOPERM);
+            }
         }
 
         $uploaderErrors = '';
@@ -584,7 +592,6 @@ switch ($op) {
                 \redirect_header('event.php?op=edit&id=' . $newEvId, 5, $uploaderErrors);
             } elseif ($evRegisterUse) {
                 // clone questions, if event is clone of other event
-                $idEvSource = Request::getInt('id_source');
                 $cloneQuestions = Request::getBool('clone_question');
                 if ($cloneQuestions) {
                     $crQuestion = new \CriteriaCompo();
@@ -723,7 +730,7 @@ switch ($op) {
 
         // Get Form
         $eventObjSource = $eventHandler->get($evIdSource);
-        if (!\is_object($eventObjSource) || !$permissionsHandler->getPermEventsEdit($eventObjSource->getVar('submitter'), $eventObjSource->getVar('status'))) {
+        if (!\is_object($eventObjSource) || !$permissionsHandler->getPermEventsClone($eventObjSource->getVar('submitter'))) {
             \redirect_header('event.php?op=list', 3, \_NOPERM);
         }
         $eventObjClone  = $eventHandler->create();
