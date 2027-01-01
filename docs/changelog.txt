@@ -9,6 +9,7 @@
  - fixed error when an event with questions is deleted
  - fixed copying of questions in the user area
  - fixed copying of registrations in the admin area
+ - registrations created in the admin area get a verification key
  - registrations keep owner, IP and date of creation when they are edited
  - locked events can be copied by their owner
  - fixed error when a single registration of an event without questions is shown

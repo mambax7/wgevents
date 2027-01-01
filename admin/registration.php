@@ -146,6 +146,11 @@ switch ($op) {
         $registrationObj->setVar('datecreated', $registrationDatecreatedObj->getTimestamp());
         $regSubmitter = Request::getInt('submitter');
         $registrationObj->setVar('submitter', $regSubmitter);
+        $regVerifkey = Request::getString('verifkey');
+        if ('' === $regVerifkey) {
+            $regVerifkey = xoops_makepass() . xoops_makepass();
+        }
+        $registrationObj->setVar('verifkey', $regVerifkey);
         $answersValueArr = [];
         $answersIdArr = Request::getArray('ans_id');
         $answersTypeArr = Request::getArray('type');

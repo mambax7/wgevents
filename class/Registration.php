@@ -307,7 +307,8 @@ class Registration extends \XoopsObject
             $regStatus = $this->getVar('status');
         }
         // Form Text resVerifcode
-        $resVerifkey = $this->getVar('verifkey');
+        // a copy must not take over the key of its source
+        $resVerifkey = $this->isNew() ? '' : $this->getVar('verifkey');
         // Form Text Date Select regDatecreated
         $regDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
         // Form Select User resSubmitter
