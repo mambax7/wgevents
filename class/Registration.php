@@ -345,7 +345,8 @@ class Registration extends \XoopsObject
             }
         }
         // To Save
-        $form->addElement(new \XoopsFormHidden('id', $this->getVar('id')));
+        // a copied object still holds the id of its source, but must be saved as new one
+        $form->addElement(new \XoopsFormHidden('id', $this->isNew() ? 0 : (int)$this->getVar('id')));
         $form->addElement(new \XoopsFormHidden('op', 'save'));
         $form->addElement(new \XoopsFormHidden('start', $this->start));
         $form->addElement(new \XoopsFormHidden('limit', $this->limit));
